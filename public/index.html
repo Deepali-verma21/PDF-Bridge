@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PDF Bridge</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Inter:wght@400;600&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <svg class="art" viewBox="0 0 340 100" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <rect x="22" y="18" width="38" height="66" rx="8" fill="#fff"/><path d="M36 75h10"/>
+      <path class="flow" d="M72 51h62"/><path class="flow" d="M268 51h-62"/>
+      <path d="M147 14h32l15 15v57h-47z" fill="#ffe0ee"/><path d="M179 14v15h15"/>
+      <text x="170" y="64" text-anchor="middle" font-family="Poppins,sans-serif" font-size="16" font-weight="700" fill="currentColor" stroke="none">PDF</text>
+      <rect x="276" y="28" width="46" height="36" rx="4" fill="#fff"/><path d="M268 76h62"/>
+    </svg>
+    <h1>PDF Bridge</h1>
+    <p>Add files from your phone and your laptop. They meet in one list and become one PDF.</p>
+  </header>
+  <details id="connect" open>
+    <summary>Connect your other device</summary>
+    <p>Scan this code, or open the link on the other device.</p>
+    <img id="qr" alt="QR code to join this session" width="220" height="220">
+    <p class="link" id="link"></p>
+  </details>
+  <label class="drop" id="drop">
+    <i class="plus" aria-hidden="true">+</i>
+    <b>Add photos or PDFs</b>
+    <span>Tap to choose, or drag files here. Up to 20 MB each.</span>
+    <input type="file" id="file" multiple accept="image/*,application/pdf">
+  </label>
+  <label id="camlabel" hidden>📷 Take a photo<input type="file" id="camera" accept="image/*" capture="environment"></label>
+  <p id="status" role="status">Connecting…</p>
+  <section>
+    <div class="head"><h2 id="count">Your pages</h2><button id="clear" hidden>Remove all</button></div>
+    <div class="head" id="confirm" hidden><span>Remove every file?</span><span><button id="no">Cancel</button> <button class="primary" id="yes">Yes, remove all</button></span></div>
+    <p id="empty">Files from both devices will appear here, in the order they go into the PDF.</p>
+    <ol id="list"></ol>
+  </section>
+  <section class="make">
+    <h2>Make the PDF</h2>
+    <label>File name<input id="name" value="My documents"></label>
+    <label>Photo page size
+      <select id="size"><option value="a4">A4</option><option value="fit">Same shape as photo</option></select>
+    </label>
+    <label>File size<select id="quality"><option value="high">High quality</option><option value="medium">Balanced quality</option><option value="low">Low size</option></select></label>
+    <label class="check"><input type="checkbox" id="numbers">Add page numbers</label>
+    <button class="primary" id="make" disabled>Create PDF</button>
+  </section>
+</main>
+<div id="viewer" hidden><img id="big" alt="Preview of the selected photo"><button id="close">Close</button></div>
+<script src="/vendor/pdf-lib.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
